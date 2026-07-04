@@ -24,7 +24,7 @@ Clone this repository directly into your ComfyUI `custom_nodes` directory:
 
 ```bash
 cd /path/to/ComfyUI/custom_nodes/
-git clone [https://github.com/your-username/Orion4D_MetaPrompt.git](https://github.com/your-username/Orion4D_MetaPrompt.git)
+git clone https://github.com/orion4d/Orion4D_MetaPrompt.git
 ```
 Restart your ComfyUI server after cloning.
 
