@@ -1,6 +1,6 @@
 # Orion4D MetaPrompt Custom Nodes for ComfyUI
 
-An advanced, high-productivity prompt engineering suite for **ComfyUI**. This package introduces modal web interfaces (APIs) built directly into ComfyUI to seamlessly combine structured text lists, manual text blocks, and local LLM features via **Ollama** (both text enrichment and vision capabilities) without cluttering your node graph.
+An advanced, high-productivity prompt engineering suite for **ComfyUI**. This package introduces modal web interfaces (APIs) built directly into ComfyUI to seamlessly combine structured text lists, manual text blocks, and local LLM features via **Ollama** (both text enrichment and vision capabilities) without cluttering your node graph. It also includes **List Constructor**, a standalone browser utility for building, cleaning, organizing, and exporting prompt lists before using them inside MetaPrompt workflows.
 
 <img width="652" height="1044" alt="image" src="https://github.com/user-attachments/assets/8375ea27-3953-4a84-b6d6-b0cff8c793af" />
 <img width="1427" height="1065" alt="image" src="https://github.com/user-attachments/assets/338273b8-b07e-4f4c-aaf8-900d18662f41" />
@@ -12,6 +12,7 @@ An advanced, high-productivity prompt engineering suite for **ComfyUI**. This pa
 * **🧠 MetaPrompt Node:** A dynamic prompt builder that reads text lists (`.txt` / `.csv`) and manual chunks. Features separate text separators, independent randomization seeds, and a fully reactive embedded `.txt/.csv` directory browser within a popup modal window.
 * **🧠 MetaPrompt Ollama Node:** Inherits the core block prompt builder and injects a runtime prompt enhancement step utilizing your local Ollama models (`/api/chat` or `/api/generate`). Perfect for automatically upgrading sparse concept ideas into highly detailed generation prompts.
 * **🖼️ ImageToPrompt Ollama Node:** A dedicated local vision captioning node. Connect a standard ComfyUI `IMAGE` tensor input or configure a continuous batch folder scan to leverage local visual large language models (VLLMs) for generating precise descriptive prompts.
+* **🧰 List Constructor Utility:** A standalone web utility for creating, labeling, cleaning, sorting, copying, importing, and exporting prompt lists (`.txt`, `.csv`, and reusable `.js` configurations).
 
 ---
 
@@ -32,6 +33,31 @@ git clone https://github.com/orion4d/Orion4D_MetaPrompt.git
 Restart your ComfyUI server after cloning.
 
 > 💡 **Prerequisite for LLM Features:** To use the Ollama nodes, ensure you have [Ollama installed locally](https://ollama.com/) and running (`ollama serve`). Make sure to pull the models you wish to use (e.g., `ollama pull qwen3-vl:4b`, `ollama pull gemma4:12b`).
+
+---
+
+## 🌐 Standalone Utility: List Constructor
+
+**List Constructor** is a companion browser utility designed to prepare clean prompt lists before using them in MetaPrompt or any other prompt-generation workflow. It is especially useful for building reusable `.txt` / `.csv` list files, organizing prompt fragments by category, and quickly cleaning large batches of text entries.
+
+🔗 **Live utility:** [Open List Constructor](https://orion4d.github.io/Orion4D_MetaPrompt/List_Constructor/)  
+📦 **Repository:** [Orion4D_MetaPrompt on GitHub](https://github.com/orion4d/Orion4D_MetaPrompt)
+
+### Key Features
+
+* **Label-based organization:** Create, rename, color-code, and manage custom labels for prompt entries.
+* **Fast list editing:** Add single notes, paste raw multiline text, remove duplicates, remove empty entries, and apply prefix/suffix operations.
+* **Text cleanup tools:** Search and replace text across all entries, sort alphabetically, or sort by label.
+* **Clipboard workflow:** Copy the current list directly to the clipboard for quick reuse.
+* **Export options:** Export the full list as `.txt`, export only selected labels, or import existing `.txt` / `.csv` lists.
+* **Reusable configurations:** Save and reload complete List Constructor sessions as `.js` configuration files, including title, labels, colors, and note contents.
+
+### Recommended Workflow
+
+1. Open the standalone List Constructor utility.
+2. Paste or create your prompt fragments, keywords, style blocks, subject lists, or category lists.
+3. Clean and organize them using labels, sorting, duplicate removal, prefix/suffix, or search/replace.
+4. Export the result as `.txt` / `.csv`, then load it inside the MetaPrompt node directory browser.
 
 ---
 
