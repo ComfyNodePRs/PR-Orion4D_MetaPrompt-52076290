@@ -2,6 +2,9 @@
 
 An advanced, high-productivity prompt engineering suite for **ComfyUI**. This package introduces modal web interfaces (APIs) built directly into ComfyUI to seamlessly combine structured text lists, manual text blocks, and local LLM features via **Ollama** (both text enrichment and vision capabilities) without cluttering your node graph.
 
+<img width="652" height="1044" alt="image" src="https://github.com/user-attachments/assets/8375ea27-3953-4a84-b6d6-b0cff8c793af" />
+<img width="1427" height="1065" alt="image" src="https://github.com/user-attachments/assets/338273b8-b07e-4f4c-aaf8-900d18662f41" />
+<img width="1404" height="1026" alt="image" src="https://github.com/user-attachments/assets/e665b4a6-efe2-4abf-b62f-d7dd27041595" />
 ---
 
 ## 🚀 Features Overview
