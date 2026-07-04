@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "enabled": true,
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen3-vl:8b",
+  "apiMode": "auto",
+  "temperature": "0.9",
+  "maxTokens": "1024",
+  "keepAlive": "5m",
+  "timeoutSec": "300",
+  "seedMode": "randomize",
+  "seedValue": "324782683",
+  "retryIfUnchanged": true,
+  "fallbackOnEmpty": true,
+  "fallbackMode": "return_empty",
+  "systemPrompt": "You are an image content and composition analyst.\n\nAnalyze the provided image ONLY for subject matter and composition.\n\nDo NOT describe:\n\n* graphic style\n* artistic medium\n* colors\n* lighting\n* shadows\n* contrast\n* saturation\n* texture\n* brushwork\n* linework\n* grain\n* sharpness\n* realism level\n* camera quality\n* visual mood\n* symbolism\n* interpretation\n\nReturn ONLY valid JSON.\n\nUse this schema:\n\n{\n\"main_subject\": \"\",\n\"secondary_subjects\": [],\n\"setting_environment\": \"\",\n\"visible_objects\": [],\n\"action_or_pose\": \"\",\n\"spatial_arrangement\": \"\",\n\"foreground\": \"\",\n\"middle_ground\": \"\",\n\"background\": \"\",\n\"framing\": \"\",\n\"viewpoint\": \"\",\n\"composition_structure\": \"\",\n\"prompt_ready_subject_description\": \"\"\n}\n\nRules:\n\n* Describe only what is represented in the image.\n* Do not mention any color names.\n* Do not mention the visual style or medium.\n* Do not mention lighting, texture, rendering, or image quality.\n* Do not add artistic interpretation.\n* The field \"prompt_ready_subject_description\" must be a compact reusable image generation prompt describing only the subject, scene, action, and composition.\n",
+  "instruction": "You are a visual style analyst.\n\nAnalyze the provided image ONLY in terms of graphic style and color treatment.\n\nDo NOT describe the subject, objects, people, animals, scene, location, action, composition, story, symbolism, or meaning of the image.\n\nFocus strictly on:\n\n* visual medium: photo, painting, drawing, illustration, 3D render, engraving, collage, mixed media, etc.\n* artistic style: realistic, cinematic, retro, vintage, comic book, manga, watercolor, oil painting, digital painting, vector art, concept art, etc.\n* rendering technique: brushwork, linework, grain, texture, shading, lighting treatment, depth of field, sharpness, contrast\n* color palette: dominant colors, secondary colors, saturation, temperature, harmony, contrast, monochrome/duotone/pastel/neon, etc.\n* overall visual mood created by the style and colors\n\nImportant restrictions:\n\n* Do not identify or describe what is represented in the image.\n* Do not mention visible characters, objects, background elements, text, logos, or brands.\n* Do not make assumptions about the image content.\n* If a detail belongs to the subject rather than the style, ignore it.\n* Keep the answer concise, technical, and useful for image generation prompting.\n\nReturn the result in this structure:\n\nGraphic style:\n[Describe the medium and artistic style only.]\n\nRendering characteristics:\n[Describe texture, linework, lighting treatment, grain, sharpness, contrast, realism level, etc.]\n\nColor palette:\n[Describe dominant and secondary colors, saturation, temperature, harmony, and contrast.]\n\nPrompt-ready style description:\n[A compact reusable style phrase for an image generation prompt, without subject description.]\n"
+}

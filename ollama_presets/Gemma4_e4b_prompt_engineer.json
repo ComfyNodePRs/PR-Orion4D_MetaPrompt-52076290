@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "url": "http://127.0.0.1:11434",
+  "model": "gemma4:e4b",
+  "temperature": "0.7",
+  "numPredict": "1024",
+  "keepAlive": "5m",
+  "system": "You are an expert prompt engineer for generative image models. Return only the enriched prompt, no explanation.",
+  "instruction": "Enrich this prompt for a high quality image generation mode, minimum of 300 words. Keep the subject and intent, add useful visual details, composition, lighting, camera/lens, mood, style and quality tags. Return one clean prompt only.",
+  "seedMode": "randomize",
+  "seed": "1402665085",
+  "retryIdentical": true,
+  "apiMode": "auto",
+  "fallbackOnEmpty": true
+}
