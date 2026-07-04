@@ -28,13 +28,13 @@ git clone https://github.com/orion4d/Orion4D_MetaPrompt.git
 ```
 Restart your ComfyUI server after cloning.
 
-> 💡 **Prerequisite for LLM Features:** To use the Ollama nodes, ensure you have [Ollama installed locally](https://ollama.com/) and running (`ollama serve`). Make sure to pull the models you wish to use (e.g., `ollama pull llama3`, `ollama pull llava`).
+> 💡 **Prerequisite for LLM Features:** To use the Ollama nodes, ensure you have [Ollama installed locally](https://ollama.com/) and running (`ollama serve`). Make sure to pull the models you wish to use (e.g., `ollama pull qwen3-vl:4b`, `ollama pull gemma4:12b`).
 
 ---
 
 ## 📖 Deep Node Reference
 
-### 1. 🧠 MetaPrompt (`PyCodeMax_MetaPrompt`)
+### 1. 🧠 MetaPrompt
 Designed to eliminate spaghetti workflows caused by hundreds of combined primitive strings or random selectors.
 
 * **Modal UI UI Interface:** Click **"Open APP"** on the node to open a full-screen environment.
@@ -45,14 +45,14 @@ Designed to eliminate spaghetti workflows caused by hundreds of combined primiti
   * `Increment / Decrement`: Sequentially cycle through lines step-by-step.
 * **Path Safety:** Configurable security settings allow you to map custom external paths alongside the built-in `{COMFY}` and `{CUSTOM}` tokens.
 
-### 2. 🧠 MetaPrompt Ollama (`PyCodeMax_MetaPromptOllama`)
+### 2. 🧠 MetaPrompt Ollama
 Combines structured list generation with advanced LLM prompt expansion.
 
 * **Prompt Upgrading:** Takes the assembled output from your lists/text blocks and passes it through an instruction layer to expand detail, lighting, camera angles, and art styles.
 * **Smart Retry & Fallbacks:** If local generation occasionally returns an empty response or an exact copy of the source text, the node automatically retries without a seed or safely falls back to the raw source prompt to prevent breaking your generation pipeline.
 * **Global Presets:** Save and recall specific Ollama system parameters, model mappings, and engineering instructions onto your disk inside `ollama_presets/`.
 
-### 3. 🖼️ ImageToPrompt Ollama (`PyCodeMax_ImageToPromptOllama`)
+### 3. 🖼️ ImageToPrompt Ollama
 A dedicated single-image/batch folder visual interrogator optimized for modern local VLLMs.
 
 * **Dual Input Pipeline:**
@@ -60,24 +60,6 @@ A dedicated single-image/batch folder visual interrogator optimized for modern l
   * **Batch Folder Input:** Specify a folder path (supports `{COMFY}` and `{CUSTOM}` path shortcuts). The node scans, filters extensions (`.png`, `.jpg`, `.webp`, `.bmp`), and processes images sequentially.
 * **Consolidated Optimization:** Automatically handles non-standard color channels, pastes transparent alpha backgrounds onto clean white canvas surfaces, and performs smart downsizing safely before encoding to base64—preventing massive HTTP memory overhead leaks on local infrastructure.
 * **API Targets:** Auto-detects endpoint routing, testing `/api/generate` first since local vision weights perform significantly more reliably here compared to chat formatting wrappers.
-
----
-
-## 📂 File Architecture
-
-```text
-Orion4D_MetaPrompt/
-├── __init__.py                  # Package initialization and ComfyUI node mappings
-├── metaprompt.py                # Core Python logic, security checking, and path APIs
-├── metaprompt.js                # App UI for the base MetaPrompt node
-├── metaprompt_ollama.py         # Ollama text integration logic
-├── metaprompt_ollama.js         # App UI for MetaPrompt Ollama
-├── image_to_prompt_ollama.py    # Vision interrogation core & processing wrappers
-├── image_to_prompt_ollama.js    # App UI for the Vision node
-├── lists/                       # Default folder for your .txt & .csv wildcard files
-├── ollama_presets/              # Directory where text presets are saved
-└── vision_presets/              # Directory where vision configuration presets are saved
-```
 
 ---
 
@@ -89,5 +71,3 @@ To prevent workflows from breaking across different host operating systems or ru
 
 Paths are thoroughly checked using an explicit folder containment algorithm (`_is_safe_path`) before any data transactions take place, protecting your native file system layout from unauthorized breakout injections.
 
-## 📄 License
-This project is licensed under the MIT License. Feel free to copy, modify, and distribute it as needed.
